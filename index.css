@@ -1,0 +1,282 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Newsreader", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    min-width: 320px;
+    background: #f5f1e9;
+    font-family: "DM Sans", sans-serif;
+  }
+  button,
+  a {
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #bd5f47;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .nav-link {
+    position: relative;
+    color: #68756f;
+    transition: color 180ms ease;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    color: #24352f;
+  }
+  .nav-link.active::after {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #bd5f47;
+    content: "";
+    transform: translateX(-50%);
+  }
+  .section-kicker {
+    margin-bottom: 6px;
+    color: #bd5f47;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: "Newsreader", serif;
+    font-size: clamp(2.2rem, 4vw, 3.3rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .activity-card {
+    min-height: 310px;
+    padding: 24px;
+    border: 1px solid rgb(36 53 47 / 10%);
+    border-radius: 24px;
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .activity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 35px rgb(36 53 47 / 9%);
+  }
+  .activity-card.clay {
+    background: #e9b7a7;
+  }
+  .activity-card.sage {
+    background: #d6ddce;
+  }
+  .activity-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgb(36 53 47 / 15%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 28%);
+  }
+  .timeline-item {
+    position: relative;
+    display: flex;
+    gap: 14px;
+  }
+  .timeline-item:not(:last-child)::before {
+    position: absolute;
+    top: 28px;
+    bottom: 0;
+    left: 13px;
+    width: 1px;
+    background: rgb(36 53 47 / 16%);
+    content: "";
+  }
+  .timeline-dot {
+    z-index: 1;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgb(36 53 47 / 22%);
+    border-radius: 999px;
+    background: #eee4d5;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .timeline-dot.filled {
+    border-color: #263b34;
+    background: #263b34;
+    color: white;
+  }
+  .modal-backdrop {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    overflow-y: auto;
+    background: rgb(21 32 28 / 72%);
+    backdrop-filter: blur(7px);
+    animation: fade-in 180ms ease-out;
+  }
+  .question-modal,
+  .decision-modal {
+    position: relative;
+    width: min(100%, 720px);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    border-radius: 28px;
+    background: #f8f4ec;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 26%);
+    animation: rise-in 240ms ease-out;
+  }
+  .question-modal {
+    padding: clamp(28px, 5vw, 56px);
+  }
+  .decision-modal {
+    width: min(100%, 660px);
+    padding: clamp(30px, 5vw, 54px);
+  }
+  .modal-close {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgb(36 53 47 / 14%);
+    border-radius: 999px;
+    transition: background 180ms ease;
+  }
+  .modal-close:hover {
+    background: rgb(36 53 47 / 7%);
+  }
+  .answer-option {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 1px solid rgb(36 53 47 / 14%);
+    border-radius: 15px;
+    background: rgb(255 255 255 / 45%);
+    text-align: left;
+    transition:
+      border-color 160ms ease,
+      background 160ms ease,
+      transform 160ms ease;
+  }
+  .answer-option:hover,
+  .answer-option.selected {
+    border-color: #bd5f47;
+    background: #f5ded5;
+    transform: translateX(3px);
+  }
+  .decision-choice {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border: 1px solid rgb(36 53 47 / 15%);
+    border-radius: 20px;
+    text-align: left;
+    transition:
+      transform 180ms ease,
+      background 180ms ease;
+  }
+  .decision-choice:hover {
+    background: white;
+    transform: translateY(-3px);
+  }
+  .decision-choice.primary {
+    border-color: #263b34;
+    background: #263b34;
+    color: white;
+  }
+  .decision-choice.primary:hover {
+    background: #314a41;
+  }
+  .choice-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 999px;
+    background: rgb(189 95 71 / 18%);
+  }
+  .decision-choice.primary .choice-icon {
+    background: rgb(255 255 255 / 12%);
+  }
+  .decision-choice strong {
+    font-family: "Newsreader", serif;
+    font-size: 22px;
+  }
+  .decision-choice small {
+    margin-top: 5px;
+    opacity: 0.65;
+    font-size: 12px;
+  }
+  .toast {
+    position: fixed;
+    z-index: 80;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    max-width: calc(100vw - 48px);
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: #263b34;
+    color: white;
+    box-shadow: 0 15px 40px rgb(36 53 47 / 25%);
+    font-size: 13px;
+    font-weight: 600;
+    animation: rise-in 220ms ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+
+@media (max-width: 639px) {
+  .activity-card {
+    min-height: 285px;
+  }
+  .toast {
+    right: 16px;
+    bottom: 76px;
+  }
+  .answer-option {
+    font-size: 13px;
+  }
+}
