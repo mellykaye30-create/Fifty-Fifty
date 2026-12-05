@@ -1,0 +1,10 @@
+{
+  "description": "A speed-dating app that matches singles through 50 questions, then guides them through virtual dates and games before planning an in-person meetup.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
